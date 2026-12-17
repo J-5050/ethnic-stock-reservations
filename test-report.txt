@@ -1,0 +1,57 @@
+STOCK RESERVATION MODULE - TEST REPORT
+Run at : 14/12/2026 07:50:32 PM IST
+Python : 3.12.3
+======================================================================================
+
+TestExpiry
+  ✓ test_batch_size_limits_one_sweep_but_all_eventually_released        4.9 ms
+  ✓ test_concurrent_sweepers_release_each_hold_exactly_once             8.3 ms
+  ✓ test_confirm_after_ttl_fails_even_if_sweeper_has_not_run            3.6 ms
+  ✓ test_confirmed_orders_are_never_expired                             2.9 ms
+  ✓ test_expired_reservations_return_to_stock                           2.9 ms
+  ✓ test_freed_stock_can_be_resold                                      3.4 ms
+  ✓ test_nothing_released_before_ttl                                    3.3 ms
+  ✓ test_sweep_is_idempotent                                            3.2 ms
+
+TestIndianLocale
+  ✓ test_error_messages_use_indian_numbers                              0.1 ms
+  ✓ test_format_number                                                  0.0 ms
+  ✓ test_ist_conversion_and_dd_mm_yyyy                                  0.1 ms
+  ✓ test_lakh_crore_grouping                                            0.0 ms
+  ✓ test_money_must_be_integer_paise                                    0.0 ms
+  ✓ test_parse_date_is_day_first                                        4.9 ms
+  ✓ test_parse_roundtrip                                                0.1 ms
+  ✓ test_rupee_formatting_from_paise                                    0.0 ms
+  ✓ test_words_form                                                     0.0 ms
+
+TestJanitorThread
+  ✓ test_background_thread_releases_stale_reservations                253.2 ms
+  ✓ test_janitor_survives_errors_and_stops_promptly                   205.2 ms
+
+TestMultiProcess
+  ✓ test_four_processes_share_one_database_without_overselling        459.8 ms
+
+TestNoOverselling
+  ✓ test_200_buyers_race_for_25_pieces                                252.0 ms
+  ✓ test_multi_line_orders_are_atomic_and_deadlock_free                63.6 ms
+  ✓ test_random_quantities_never_exceed_stock                         222.5 ms
+  ✓ test_reserve_vs_release_expired_race_keeps_books_balanced         653.4 ms
+  ✓ test_same_order_replayed_concurrently_reserves_once                13.5 ms
+
+TestReserveConfirmRelease
+  ✓ test_cannot_confirm_released_order                                  4.6 ms
+  ✓ test_cannot_reuse_ref_of_released_order                             4.0 ms
+  ✓ test_confirm_deducts_on_hand_permanently                            3.8 ms
+  ✓ test_duplicate_lines_for_same_sku_are_merged                        3.6 ms
+  ✓ test_failed_line_rolls_back_whole_order                             3.4 ms
+  ✓ test_insufficient_stock_raises_with_details                         3.2 ms
+  ✓ test_invalid_quantities_rejected                                    3.0 ms
+  ✓ test_release_returns_stock_once                                     3.9 ms
+  ✓ test_reserve_holds_stock_without_deducting_on_hand                  4.0 ms
+  ✓ test_reserve_is_idempotent                                          3.5 ms
+  ✓ test_restock_adds_sellable_units                                    3.5 ms
+  ✓ test_unknown_sku                                                    3.3 ms
+
+======================================================================================
+Ran 37 tests in 2.21s  |  passed: 37  failed: 0  errors: 0
+RESULT: ALL TESTS PASSED

@@ -1,0 +1,9 @@
+[project]
+name = "stockres"
+version = "1.0.0"
+description = "Concurrency-safe stock reservation with auto-expiry and India-locale formatting"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools]
+packages = ["stockres"]
